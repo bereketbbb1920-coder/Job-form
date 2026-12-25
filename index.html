@@ -221,9 +221,31 @@
     else if (file.size > 2 * 1024 * 1024) { setError(photo, 'ፎቶው ከ2MB መብለጥ የለበትም'); ok = false; }
     else setError(photo, '');
 
-    if (ok) {
-      document.getElementById('success').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (ok) {
+      const val = id => document.getElementById(id).value.trim();
+      const data = {
+        "ሙሉ ስም": val('fullName'),
+        "የአባት ስም": val('fatherName'),
+        "የእናት ስም": val('motherName'),
+        "የአያት ስም": val('grandName'),
+        "ጾታ": val('gender'),
+        "የትውልድ ዘመን": val('birthDate'),
+        "የትውልድ ቦታ": val('birthPlace'),
+        "ክልል": val('region'),
+        "ዞን": val('zone'),
+        "ቀበሌ": val('kebele'),
+        "ስልክ ቁጥር": val('phone')
+      };
+      fetch('https://formspree.io/f/mqpbgrgv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(res => {
+        if (!res.ok) throw new Error();
+        document.getElementById('success').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }).catch(() => alert('አልተላከም፣ እባክዎ እንደገና ይሞክሩ'));
+         }
     }
   });
 
