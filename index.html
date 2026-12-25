@@ -3,259 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ፍራኦል ኢቴቻ የእርዳታ ድርጅት 0970704105</title>
+<title>የስራ ማመልከቻ ፎርም</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Noto Sans Ethiopic', 'Nyala', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: linear-gradient(-45deg, #6a11cb, #ff4e9b, #ff9a3c, #11b5a4);
-    background-size: 400% 400%;
-    animation: shift 14s ease infinite;
-  }
-  @keyframes shift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  .card {
-    width: 100%;
-    max-width: 560px;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 32px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-  }
-  h1 { text-align: center; margin-bottom: 24px; color: #4a1a7a; font-size: 24px; }
-  .field { margin-bottom: 16px; }
-  label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: 14px; }
-  input, select {
-    width: 100%;
-    padding: 11px 13px;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    font-size: 15px;
-    font-family: inherit;
-    background: #fff;
-  }
-  input:focus, select:focus { outline: none; border-color: #8e44ad; }
-  .error { color: #d63031; font-size: 13px; margin-top: 4px; min-height: 16px; }
-  .invalid { border-color: #d63031; }
-  .btn {
-    border: none;
-    padding: 13px 22px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .btn-main { background: linear-gradient(90deg, #6a11cb, #ff4e9b); color: #fff; width: 100%; margin-top: 8px; }
-  .btn-light { background: #eee; color: #333; }
-  .row { display: flex; gap: 10px; margin-top: 10px; }
-  .row .btn { flex: 1; }
-  #preview { display: none; width: 110px; height: 130px; object-fit: cover; border-radius: 10px; margin-top: 8px; border: 2px solid #ddd; }
-  #success { display: none; background: #d4f5dd; color: #1e7a3c; padding: 12px; border-radius: 10px; text-align: center; margin-bottom: 16px; font-weight: 600; }
-  #formPage { display: none; }
-  .pw-wrap { position: relative; }
-  .pw-wrap button { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer; font-size: 13px; color: #6a11cb; font-weight: 700; }
-  .shake { animation: shake 0.4s; }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    75% { transform: translateX(10px); }
-  }
-  .logout { float: right; background: none; border: none; color: #6a11cb; cursor: pointer; font-weight: 700; font-family: inherit; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Ethiopic','Nyala',sans-serif;min-height:100vh;padding:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(-45deg,#6a11cb,#ff4e9b,#ff9a3c,#11b5a4);background-size:400% 400%;animation:bg 14s ease infinite}
+@keyframes bg{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.card{width:100%;max-width:520px;background:rgba(255,255,255,.92);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25);color:#222}
+h1{text-align:center;color:#4a1a7a;font-size:22px;margin-bottom:20px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select{display:block;width:100%;margin-top:6px;padding:11px;border:2px solid #ddd;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:#222}
+button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:8px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#eee;color:#222}
+.main{background:linear-gradient(90deg,#6a11cb,#ff4e9b);color:#fff}
+.msg{text-align:center;font-weight:600;margin-top:12px;min-height:20px;color:#c0262d}
+#preview{display:none;width:100px;height:120px;object-fit:cover;border-radius:10px;margin-bottom:14px}
+[hidden]{display:none}
 </style>
 </head>
 <body>
 
-<!-- የመግቢያ ገጽ -->
 <div class="card" id="loginPage">
   <h1>መግቢያ</h1>
-  <div class="field">
-    <label for="pw">ፓስወርድ</label>
-    <div class="pw-wrap">
-      <input type="password" id="pw" placeholder="ፓስወርድ ያስገቡ">
-      <button type="button" id="togglePw">አሳይ</button>
-    </div>
-    <div class="error" id="pwError"></div>
-  </div>
-  <button class="btn btn-main" id="loginBtn">ግባ</button>
+  <form id="loginForm">
+    <label>ፓስወርድ<input type="password" id="pw" inputmode="numeric" autocomplete="off"></label>
+    <button type="button" id="togglePw">አሳይ</button>
+    <button class="main">ግባ</button>
+    <p class="msg" id="pwMsg"></p>
+  </form>
 </div>
 
-<!-- የማመልከቻ ፎርም -->
-<div class="card" id="formPage">
-  <button class="logout" id="logoutBtn">ውጣ</button>
-  <h1>የስራ ማመልከቻ ፎርም</h1>
-  <div id="success">ማመልከቻዎ በተሳካ ሁኔታ ተልኳል!</div>
-
-  <form id="appForm" novalidate>
-    <div class="field"><label>ሙሉ ስም</label><input type="text" id="fullName"><div class="error"></div></div>
-    <div class="field"><label>የአባት ስም</label><input type="text" id="fatherName"><div class="error"></div></div>
-    <div class="field"><label>የእናት ስም</label><input type="text" id="motherName"><div class="error"></div></div>
-    <div class="field"><label>የአያት ስም</label><input type="text" id="grandName"><div class="error"></div></div>
-    <div class="field">
-      <label>ጾታ</label>
-      <select id="gender">
-        <option value="">ይምረጡ</option>
-        <option>ወንድ</option>
-        <option>ሴት</option>
-      </select>
-      <div class="error"></div>
-    </div>
-    <div class="field"><label>የትውልድ ዘመን</label><input type="date" id="birthDate"><div class="error"></div></div>
-    <div class="field"><label>የትውልድ ቦታ</label><input type="text" id="birthPlace"><div class="error"></div></div>
-    <div class="field">
-      <label>ክልል</label>
-      <select id="region">
-        <option value="">ይምረጡ</option>
-        <option>አዲስ አበባ</option>
-        <option>ድሬዳዋ</option>
-        <option>አማራ</option>
-        <option>ኦሮሚያ</option>
-        <option>ትግራይ</option>
-        <option>ሲዳማ</option>
-        <option>ደቡብ ኢትዮጵያ</option>
-        <option>ሶማሌ</option>
-        <option>አፋር</option>
-        <option>ቤኒሻንጉል ጉሙዝ</option>
-        <option>ጋምቤላ</option>
-        <option>ሐረሪ</option>
-        <option>ማዕከላዊ ኢትዮጵያ</option>
-        <option>ደቡብ ምዕራብ ኢትዮጵያ</option>
-      </select>
-      <div class="error"></div>
-    </div>
-    <div class="field"><label>ዞን</label><input type="text" id="zone"><div class="error"></div></div>
-    <div class="field"><label>ቀበሌ</label><input type="text" id="kebele"><div class="error"></div></div>
-    <div class="field"><label>ስልክ ቁጥር</label><input type="tel" id="phone" placeholder="0912345678"><div class="error"></div></div>
-    <div class="field">
-      <label>ፎቶ ማስገቢያ</label>
-      <input type="file" id="photo" accept="image/*">
-      <img id="preview" alt="ፎቶ">
-      <div class="error"></div>
-    </div>
-
-    <button type="submit" class="btn btn-main">አስገባ</button>
-    <div class="row"><button type="button" class="btn btn-light" id="clearBtn">አጽዳ</button></div>
+<div class="card" id="formPage" hidden>
+  <h1>ፍራኦል ኢቴቻ የእርዳታ ድርጅት 0970704105</h1>
+  <form id="appForm">
+    <label>ሙሉ ስም<input name="ሙሉ ስም" required></label>
+    <label>የአባት ስም<input name="የአባት ስም" required></label>
+    <label>የእናት ስም<input name="የእናት ስም" required></label>
+    <label>የአያት ስም<input name="የአያት ስም" required></label>
+    <label>ጾታ<select name="ጾታ" required><option value="">ይምረጡ</option><option>ወንድ</option><option>ሴት</option></select></label>
+    <label>የትውልድ ዘመን<input type="date" name="የትውልድ ዘመን" required></label>
+    <label>የትውልድ ቦታ<input name="የትውልድ ቦታ" required></label>
+    <label>ክልል<select name="ክልል" required>
+      <option value="">ይምረጡ</option>
+      <option>አዲስ አበባ</option><option>ድሬዳዋ</option><option>አማራ</option><option>ኦሮሚያ</option><option>ትግራይ</option><option>ሲዳማ</option><option>ሶማሌ</option><option>አፋር</option><option>ቤኒሻንጉል ጉሙዝ</option><option>ጋምቤላ</option><option>ሐረሪ</option><option>ደቡብ ኢትዮጵያ</option><option>ማዕከላዊ ኢትዮጵያ</option><option>ደቡብ ምዕራብ ኢትዮጵያ</option>
+    </select></label>
+    <label>ዞን<input name="ዞን" required></label>
+    <label>ቀበሌ<input name="ቀበሌ" required></label>
+    <label>ስልክ ቁጥር<input type="tel" name="ስልክ ቁጥር" placeholder="0912345678" pattern="0[79][0-9]{8}" title="በ09 ወይም 07 የሚጀምር 10 አሃዝ" required></label>
+    <label>ፎቶ ማስገቢያ<input type="file" id="photo" accept="image/*" required></label>
+    <img id="preview" alt="የተመረጠው ፎቶ">
+    <button class="main" id="sendBtn">አስገባ</button>
+    <button type="reset">አጽዳ</button>
+    <button type="button" id="logoutBtn">ውጣ</button>
+    <p class="msg" id="formMsg"></p>
   </form>
 </div>
 
 <script>
-  const PASSWORD = '99880';
-  const loginPage = document.getElementById('loginPage');
-  const formPage = document.getElementById('formPage');
-  const pw = document.getElementById('pw');
-  const pwError = document.getElementById('pwError');
+const $ = id => document.getElementById(id);
 
-  function login() {
-    if (pw.value === PASSWORD) {
-      loginPage.style.display = 'none';
-      formPage.style.display = 'block';
-      pwError.textContent = '';
-    } else {
-      pwError.textContent = 'ፓስወርዱ ትክክል አይደለም';
-      loginPage.classList.remove('shake');
-      void loginPage.offsetWidth;
-      loginPage.classList.add('shake');
-    }
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('pw').value.trim() === '99880') {
+    $('loginPage').hidden = true;
+    $('formPage').hidden = false;
+    $('pwMsg').textContent = '';
+  } else {
+    $('pwMsg').textContent = 'ፓስወርዱ ትክክል አይደለም';
   }
-  document.getElementById('loginBtn').onclick = login;
-  pw.addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-  document.getElementById('togglePw').onclick = function () {
-    const show = pw.type === 'password';
-    pw.type = show ? 'text' : 'password';
-    this.textContent = show ? 'ደብቅ' : 'አሳይ';
-  };
-  document.getElementById('logoutBtn').onclick = () => {
-    formPage.style.display = 'none';
-    loginPage.style.display = 'block';
-    pw.value = '';
-  };
+});
 
-  // የፎርም ማረጋገጫ
-  const form = document.getElementById('appForm');
-  const photo = document.getElementById('photo');
-  const preview = document.getElementById('preview');
+$('togglePw').onclick = () => {
+  const show = $('pw').type === 'password';
+  $('pw').type = show ? 'text' : 'password';
+  $('togglePw').textContent = show ? 'ደብቅ' : 'አሳይ';
+};
 
-  photo.addEventListener('change', () => {
-    const file = photo.files[0];
-    if (file) {
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = 'block';
-    } else {
-      preview.style.display = 'none';
-    }
-  });
+$('logoutBtn').onclick = () => {
+  $('formPage').hidden = true;
+  $('loginPage').hidden = false;
+  $('pw').value = '';
+};
 
-  function setError(input, msg) {
-    const err = input.parentElement.querySelector('.error');
-    err.textContent = msg;
-    input.classList.toggle('invalid', !!msg);
-    return !msg;
-  }
+$('photo').onchange = () => {
+  const file = $('photo').files[0];
+  $('preview').style.display = file ? 'block' : 'none';
+  if (file) $('preview').src = URL.createObjectURL(file);
+};
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    let ok = true;
-    const required = ['fullName','fatherName','motherName','grandName','gender','birthDate','birthPlace','region','zone','kebele'];
-    required.forEach(id => {
-      const el = document.getElementById(id);
-      if (!setError(el, el.value.trim() ? '' : 'ይህ መስክ ያስፈልጋል')) ok = false;
+$('appForm').addEventListener('reset', () => {
+  $('preview').style.display = 'none';
+  $('formMsg').textContent = '';
+});
+
+$('appForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  $('sendBtn').disabled = true;
+  $('formMsg').style.color = '#c0262d';
+  $('formMsg').textContent = 'እየተላከ ነው...';
+  try {
+    const res = await fetch('https://formspree.io/f/mqpbgrgv', {
+      method: 'POST',
+      body: data,
+      headers: { Accept: 'application/json' }
     });
-
-    const phone = document.getElementById('phone');
-    if (!/^(09|07)\d{8}$/.test(phone.value.trim())) {
-      setError(phone, 'ትክክለኛ ስልክ ቁጥር ያስገቡ (ለምሳሌ 0912345678)');
-      ok = false;
-    } else setError(phone, '');
-
-    const file = photo.files[0];
-    if (!file) { setError(photo, 'ፎቶ ያስገቡ'); ok = false; }
-    else if (file.size > 2 * 1024 * 1024) { setError(photo, 'ፎቶው ከ2MB መብለጥ የለበትም'); ok = false; }
-    else setError(photo, '');
-
-        if (ok) {
-      const val = id => document.getElementById(id).value.trim();
-      const data = {
-        "ሙሉ ስም": val('fullName'),
-        "የአባት ስም": val('fatherName'),
-        "የእናት ስም": val('motherName'),
-        "የአያት ስም": val('grandName'),
-        "ጾታ": val('gender'),
-        "የትውልድ ዘመን": val('birthDate'),
-        "የትውልድ ቦታ": val('birthPlace'),
-        "ክልል": val('region'),
-        "ዞን": val('zone'),
-        "ቀበሌ": val('kebele'),
-        "ስልክ ቁጥር": val('phone')
-      };
-      fetch('https://formspree.io/f/mqpbgrgv', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }).then(res => {
-        if (!res.ok) throw new Error();
-        document.getElementById('success').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }).catch(() => alert('አልተላከም፣ እባክዎ እንደገና ይሞክሩ'));
-         }
-    }
-  });
-
-  document.getElementById('clearBtn').onclick = () => {
+    if (!res.ok) throw new Error(res.status);
     form.reset();
-    preview.style.display = 'none';
-    document.querySelectorAll('.error').forEach(e => e.textContent = '');
-    document.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
-    document.getElementById('success').style.display = 'none';
-  };
+    $('formMsg').style.color = '#1e7a3c';
+    $('formMsg').textContent = 'ማመልከቻዎ በተሳካ ሁኔታ ተልኳል!';
+  } catch (err) {
+    $('formMsg').style.color = '#c0262d';
+    $('formMsg').textContent = 'አልተላከም፣ እባክዎ እንደገና ይሞክሩ';
+  }
+  $('sendBtn').disabled = false;
+});
 </script>
 </body>
 </html>
