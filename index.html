@@ -15,23 +15,11 @@ input,select{display:block;width:100%;margin-top:6px;padding:11px;border:2px sol
 button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:8px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#eee;color:#222}
 .main{background:linear-gradient(90deg,#6a11cb,#ff4e9b);color:#fff}
 .msg{text-align:center;font-weight:600;margin-top:12px;min-height:20px;color:#c0262d}
-#preview{display:none;width:100px;height:120px;object-fit:cover;border-radius:10px;margin-bottom:14px}
-[hidden]{display:none}
 </style>
 </head>
 <body>
 
-<div class="card" id="loginPage">
-  <h1>መግቢያ</h1>
-  <form id="loginForm">
-    <label>ፓስወርድ<input type="password" id="pw" inputmode="numeric" autocomplete="off"></label>
-    <button type="button" id="togglePw">አሳይ</button>
-    <button class="main">ግባ</button>
-    <p class="msg" id="pwMsg"></p>
-  </form>
-</div>
-
-<div class="card" id="formPage" hidden>
+<div class="card" id="formPage">
   <h1>ፍራኦል ኢቴቻ የእርዳታ ድርጅት 0970704105</h1>
   <form id="appForm">
     <label>ሙሉ ስም<input name="ሙሉ ስም" required></label>
@@ -48,11 +36,8 @@ button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:8px;font:i
     <label>ዞን<input name="ዞን" required></label>
     <label>ቀበሌ<input name="ቀበሌ" required></label>
     <label>ስልክ ቁጥር<input type="tel" name="ስልክ ቁጥር" placeholder="0912345678" pattern="0[79][0-9]{8}" title="በ09 ወይም 07 የሚጀምር 10 አሃዝ" required></label>
-    <label>ፎቶ ማስገቢያ<input type="file" id="photo" accept="image/*" required></label>
-    <img id="preview" alt="የተመረጠው ፎቶ">
     <button class="main" id="sendBtn">አስገባ</button>
     <button type="reset">አጽዳ</button>
-    <button type="button" id="logoutBtn">ውጣ</button>
     <p class="msg" id="formMsg"></p>
   </form>
 </div>
@@ -60,37 +45,7 @@ button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:8px;font:i
 <script>
 const $ = id => document.getElementById(id);
 
-$('loginForm').addEventListener('submit', e => {
-  e.preventDefault();
-  if ($('pw').value.trim() === '99880') {
-    $('loginPage').hidden = true;
-    $('formPage').hidden = false;
-    $('pwMsg').textContent = '';
-  } else {
-    $('pwMsg').textContent = 'ፓስወርዱ ትክክል አይደለም';
-  }
-});
-
-$('togglePw').onclick = () => {
-  const show = $('pw').type === 'password';
-  $('pw').type = show ? 'text' : 'password';
-  $('togglePw').textContent = show ? 'ደብቅ' : 'አሳይ';
-};
-
-$('logoutBtn').onclick = () => {
-  $('formPage').hidden = true;
-  $('loginPage').hidden = false;
-  $('pw').value = '';
-};
-
-$('photo').onchange = () => {
-  const file = $('photo').files[0];
-  $('preview').style.display = file ? 'block' : 'none';
-  if (file) $('preview').src = URL.createObjectURL(file);
-};
-
 $('appForm').addEventListener('reset', () => {
-  $('preview').style.display = 'none';
   $('formMsg').textContent = '';
 });
 
